@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student Bus Pass Renewal</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><nav><a class="brand" href="/">STUDENT BUS PASS</a><a href="/officer-login.html">Officer Login</a></nav></header>
+<section class="hero"><div><span class="eyebrow">FAST • SIMPLE • ONLINE</span><h1>Renew your student bus pass from home.</h1><p>Submit your details online and let the bus pass office verify your application.</p><a class="button" href="#apply">Apply for Renewal</a></div><div class="hero-art">🚌<span>YOUR JOURNEY<br>STARTS HERE</span></div></section>
+<main class="wrap">
+<section class="panel" id="apply"><h2>Student Renewal Application</h2><p class="muted">Enter accurate details. Fields marked * are required.</p>
+<form action="/api/applications" method="post" enctype="multipart/form-data">
+<div class="form-grid">
+<label>Student full name *<input name="studentName" required maxlength="120"></label>
+<label>School / College name *<input name="school" required></label>
+<label>Class / Year *<input name="className" required></label>
+<label>Aadhaar last 4 digits only *<input name="aadhaarLast4" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" minlength="4" required><small>Do not enter the complete Aadhaar number.</small></label>
+<label>City *<input name="city" required></label>
+<label>Mandal *<input name="mandal" required></label>
+<label>Father name *<input name="fatherName" required></label>
+<label>Mother name *<input name="motherName" required></label>
+<label>Email address *<input type="email" name="email" required></label>
+<label>Mobile number *<input name="phone" inputmode="tel" pattern="[0-9+\-\s]{8,15}" required></label>
+<label class="full">Student photograph *<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required><small>JPG, PNG or WEBP; maximum 2 MB.</small></label>
+</div>
+<label class="consent"><input type="checkbox" name="guardianConsent" value="yes" required> I confirm that I am the student or an authorized parent/guardian, and consent to the bus pass office using these details for renewal verification.</label>
+<button class="button" type="submit">Submit Renewal Application</button>
+</form></section>
+<section class="panel"><h2>Track your application</h2><div class="track"><input id="trackId" placeholder="Enter application ID"><button class="button" onclick="trackApplication()">Check Status</button></div><div id="trackResult" aria-live="polite"></div></section>
+</main><footer>Student Bus Pass Renewal Portal · Keep your application ID safe.</footer>
+<script>
+async function trackApplication(){const id=document.getElementById('trackId').value.trim();const out=document.getElementById('trackResult');if(!id){out.textContent='Enter your application ID.';return;}out.textContent='Checking...';try{const r=await fetch('/api/track/'+encodeURIComponent(id));const d=await r.json();out.textContent=r.ok?`Student: ${d.student_name} | Status: ${d.status} | Note: ${d.officer_note||'No note'}`:(d.error||'Not found');}catch(e){out.textContent='Could not check status.';}}
+</script></body></html>

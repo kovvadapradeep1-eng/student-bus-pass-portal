@@ -1,0 +1,7 @@
+node_modules/
+.env
+private_uploads/
+uploads/
+data/
+*.db
+*.sqlite
